@@ -190,8 +190,8 @@ importers:
         specifier: 1.0.2
         version: 1.0.2(@opentelemetry/api@1.10.0)(supports-color@7.2.0)
       '@fastify/reply-from':
-        specifier: 12.9.1
-        version: 12.9.1
+        specifier: 12.9.2
+        version: 12.9.2
       '@google-cloud/firestore':
         specifier: 9.4.1
         version: 9.4.1(supports-color@7.2.0)
@@ -619,8 +619,8 @@ packages:
   '@fastify/proxy-addr@5.1.3':
     resolution: {integrity: sha512-ptgIgB+abBNTs5lsKNvFaKMCauPaTOE6ZIjxJr3FxCLehmYQQKYGg4srwwNICR9QQlFrYw59jWAo+i9GalVCaw==}
 
-  '@fastify/reply-from@12.9.1':
-    resolution: {integrity: sha512-hUM97W/zwETR8je0iqNyv6aJ/9AyhWC5A35wjg98f32C1U2/xHfjMV7U9H4dzz9L99lz1YJvQ/KuslqY2hQPGw==}
+  '@fastify/reply-from@12.9.2':
+    resolution: {integrity: sha512-RlfpVfsjvCbOc2kKPgxflLYKl5SYeiKIoM8n936ufTW3dnQkCXBAF9nhQ98/PR8COmD8psmxEucv54EA6YYaGA==}
 
   '@glimmer/syntax@0.97.0':
     resolution: {integrity: sha512-uDUqlAxU40eJHJjMUR6ffdpDp6W53gNvS9YZNrBbf77sUL5xUFsBAaReB3FuyVPbwRg09p5rviioUJ8nyg7BBA==}
@@ -3243,7 +3243,7 @@ snapshots:
       '@fastify/forwarded': 3.1.2
       ipaddr.js: 2.5.0
 
-  '@fastify/reply-from@12.9.1':
+  '@fastify/reply-from@12.9.2':
     dependencies:
       '@fastify/error': 4.2.1
       end-of-stream: 1.4.5
