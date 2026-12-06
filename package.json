@@ -79,7 +79,7 @@
     "@opentelemetry/exporter-trace-otlp-http": "0.302.0",
     "@opentelemetry/exporter-trace-otlp-proto": "0.302.0",
     "@opentelemetry/instrumentation-http": "0.302.0",
-    "@opentelemetry/instrumentation-undici": "0.35.1",
+    "@opentelemetry/instrumentation-undici": "0.36.1",
     "@opentelemetry/resources": "3.1.2",
     "@opentelemetry/sdk-node": "0.302.0",
     "@opentelemetry/sdk-trace-base": "2.12.0",
