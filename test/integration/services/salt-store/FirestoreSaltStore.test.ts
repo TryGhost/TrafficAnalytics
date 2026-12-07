@@ -44,15 +44,8 @@ describe('FirestoreSaltStore', () => {
 
             await expect(saltStore.set(key, 'another-salt'))
                 .rejects.toThrow(SaltAlreadyExistsError);
-            
-            // Also verify the error message and properties
-            try {
-                await saltStore.set(key, 'another-salt');
-            } catch (error) {
-                expect(error).toBeInstanceOf(SaltAlreadyExistsError);
-                expect((error as SaltAlreadyExistsError).code).toBe('SALT_ALREADY_EXISTS');
-                expect(error.message).toContain(key);
-            }
+            await expect(saltStore.set(key, 'another-salt'))
+                .rejects.toMatchObject({code: 'SALT_ALREADY_EXISTS', message: expect.stringContaining(key)});
         });
     });
 
@@ -522,10 +515,10 @@ describe('FirestoreSaltStore', () => {
             const doc = await firestore.collection(testCollectionName).doc(key).get();
             const data = doc.data();
 
-            expect(data.expires_at).toBeDefined();
+            expect(data?.expires_at).toBeDefined();
 
             // Key date is 2024-01-15, expires_at should be 2024-01-17T00:00:00.000Z (key date + 2 days)
-            const expireAt = data.expires_at.toDate();
+            const expireAt = data?.expires_at.toDate();
             expect(expireAt).toEqual(new Date('2024-01-17T00:00:00.000Z'));
         });
 
@@ -537,8 +530,8 @@ describe('FirestoreSaltStore', () => {
             const doc = await firestore.collection(testCollectionName).doc(key).get();
             const data = doc.data();
 
-            expect(data.expires_at).toBeDefined();
-            const expireAt = data.expires_at.toDate();
+            expect(data?.expires_at).toBeDefined();
+            const expireAt = data?.expires_at.toDate();
             expect(expireAt).toEqual(new Date('2024-03-22T00:00:00.000Z'));
         });
 
@@ -550,9 +543,9 @@ describe('FirestoreSaltStore', () => {
             const doc = await firestore.collection(testCollectionName).doc(key).get();
             const data = doc.data();
 
-            expect(data.expires_at).toBeDefined();
-            const expireAt = data.expires_at.toDate();
-            const createdAt = data.created_at.toDate();
+            expect(data?.expires_at).toBeDefined();
+            const expireAt = data?.expires_at.toDate();
+            const createdAt = data?.created_at.toDate();
 
             // expires_at should be created_at + 2 days
             const expectedExpireAt = new Date(createdAt);

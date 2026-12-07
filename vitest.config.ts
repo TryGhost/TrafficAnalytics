@@ -11,7 +11,6 @@ export default defineConfig({
             provider: 'v8',
             reporter: ['text', 'json', 'cobertura'],
             include: ['src/**/*.ts'],
-            all: true,
             exclude: ['**/node_modules/**', 'dist/**', '**/types/**'],
             reportsDirectory: './coverage',
             // Do not rmdir reportsDirectory on start: in CI ./coverage is a

@@ -1,5 +1,11 @@
 import {test as base} from '@playwright/test';
 
+declare global {
+    interface Window {
+        __GHOST_SYNTHETIC_MONITORING__?: boolean;
+    }
+}
+
 export const test = base.extend({
     page: async ({page, baseURL}, use) => {
         const wafBypassToken = process.env.HEALTHCHECK_WAF_BYPASS_TOKEN;
