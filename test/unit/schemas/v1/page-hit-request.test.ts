@@ -193,7 +193,6 @@ describe('PageHitRequestSchema v1', () => {
         });
 
         it('should validate without referrer field (optional)', () => {
-            // eslint-disable-next-line @typescript-eslint/no-unused-vars
             const {referrer, ...payloadWithoutReferrer} = validPayload;
         
             expect(PageHitRequestPayloadSchema.safeParse(payloadWithoutReferrer).success).toBe(true);

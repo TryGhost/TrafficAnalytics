@@ -110,7 +110,6 @@ describe('PageHitProcessedSchema v1', () => {
     });
 
     it('should require session_id field', () => {
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars, camelcase
         const {session_id, ...invalidData} = validPageHitProcessed;
         expect(PageHitProcessedSchema.safeParse(invalidData).success).toBe(false);
     });

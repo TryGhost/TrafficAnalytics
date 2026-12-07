@@ -225,7 +225,6 @@ describe('PageHitRawSchema v1', () => {
         });
 
         it('should validate without referrer field (optional)', () => {
-            // eslint-disable-next-line @typescript-eslint/no-unused-vars
             const {referrer, ...payloadWithoutReferrer} = validPageHitRaw.payload;
             const validData = {
                 ...validPageHitRaw,
@@ -433,19 +432,16 @@ describe('PageHitRawSchema v1', () => {
 
     describe('missing required fields', () => {
         it('should reject missing timestamp', () => {
-            // eslint-disable-next-line @typescript-eslint/no-unused-vars
             const {timestamp, ...invalidData} = validPageHitRaw;
             expect(PageHitRawSchema.safeParse(invalidData).success).toBe(false);
         });
 
         it('should reject missing payload', () => {
-            // eslint-disable-next-line @typescript-eslint/no-unused-vars
             const {payload, ...invalidData} = validPageHitRaw;
             expect(PageHitRawSchema.safeParse(invalidData).success).toBe(false);
         });
 
         it('should reject missing meta', () => {
-            // eslint-disable-next-line @typescript-eslint/no-unused-vars
             const {meta, ...invalidData} = validPageHitRaw;
             expect(PageHitRawSchema.safeParse(invalidData).success).toBe(false);
         });
@@ -457,7 +453,6 @@ describe('PageHitRawSchema v1', () => {
         });
 
         it('should validate when event_id is missing (optional field)', () => {
-            // eslint-disable-next-line @typescript-eslint/no-unused-vars
             const {event_id: eventId, ...payloadWithoutEventId} = validPageHitRaw.payload;
             const validDataWithoutEventId = {
                 ...validPageHitRaw,

@@ -9,7 +9,6 @@ const pageHitsSubscriptionName = process.env.PUBSUB_SUBSCRIPTION_PAGE_HITS_RAW |
 const tinybirdSyncTopicName = process.env.PUBSUB_TOPIC_TINYBIRD_SYNC || 'test-traffic-analytics-tinybird-sync';
 const tinybirdSyncSubscriptionName = process.env.PUBSUB_SUBSCRIPTION_TINYBIRD_SYNC || 'test-traffic-analytics-tinybird-sync-sub';
 
-// eslint-disable-next-line ghost/mocha/no-top-level-hooks
 beforeEach(async () => {
     vi.stubEnv('TINYBIRD_TRACKER_TOKEN', 'test-token');
     // Clean up any orphaned test resources first
@@ -28,7 +27,6 @@ beforeEach(async () => {
     await createSubscription(tinybirdSyncTopicName, tinybirdSyncSubscriptionName);
 });
 
-// eslint-disable-next-line ghost/mocha/no-top-level-hooks
 afterEach(async () => {
     await deleteSubscription(pageHitsSubscriptionName);
     await deleteSubscription(tinybirdSyncSubscriptionName);
