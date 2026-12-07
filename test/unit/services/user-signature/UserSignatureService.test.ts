@@ -132,7 +132,6 @@ describe('UserSignatureService', () => {
                 async set(key: string, salt: string) {
                     return {salt, created_at: new Date()};
                 },
-                // eslint-disable-next-line @typescript-eslint/no-unused-vars
                 async getOrCreate(key: string, saltGenerator: () => string) {
                     return {salt: `custom-salt-for-${key}`, created_at: new Date()};
                 },
@@ -379,7 +378,6 @@ describe('UserSignatureService', () => {
                         }
                         return undefined;
                     },
-                    // eslint-disable-next-line @typescript-eslint/no-unused-vars
                     async set(saltKey: string, salt: string) {
                         // This shouldn't be called anymore since we use getOrCreate
                         throw new Error('set() should not be called when using getOrCreate');

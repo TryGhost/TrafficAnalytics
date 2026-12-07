@@ -88,7 +88,7 @@ Now when you visit Ghost at `http://localhost:2368`, you should see requests to 
 - `pnpm test:e2e` — run e2e tests (with wiremock) in Docker
 
 ## Lint
-- `pnpm lint` run eslint in docker compose
+- `pnpm lint` run oxlint in docker compose
 
 
 ## Multi-Worktree Development

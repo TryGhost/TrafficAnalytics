@@ -5,7 +5,6 @@
 minimumReleaseAge: 4320 # 3 days in minutes
 minimumReleaseAgeExclude:
   - '@tryghost/*' # first-party, we publish these
-  - 'eslint-plugin-ghost' # first-party, off the @tryghost/ scope
 
 overrides:
   # These releases declare rimraf but never call it (GHSA-3g3m-2fjr-6pw4).
