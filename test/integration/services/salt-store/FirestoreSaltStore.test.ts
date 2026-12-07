@@ -51,7 +51,7 @@ describe('FirestoreSaltStore', () => {
             } catch (error) {
                 expect(error).toBeInstanceOf(SaltAlreadyExistsError);
                 expect((error as SaltAlreadyExistsError).code).toBe('SALT_ALREADY_EXISTS');
-                expect(error.message).toContain(key);
+                expect((error as SaltAlreadyExistsError).message).toContain(key);
             }
         });
     });
@@ -520,7 +520,7 @@ describe('FirestoreSaltStore', () => {
             // Read the raw Firestore document to check expires_at
             const firestore = saltStore.__testOnlyGetFirestore();
             const doc = await firestore.collection(testCollectionName).doc(key).get();
-            const data = doc.data();
+            const data = doc.data()!;
 
             expect(data.expires_at).toBeDefined();
 
@@ -535,7 +535,7 @@ describe('FirestoreSaltStore', () => {
 
             const firestore = saltStore.__testOnlyGetFirestore();
             const doc = await firestore.collection(testCollectionName).doc(key).get();
-            const data = doc.data();
+            const data = doc.data()!;
 
             expect(data.expires_at).toBeDefined();
             const expireAt = data.expires_at.toDate();
@@ -548,7 +548,7 @@ describe('FirestoreSaltStore', () => {
 
             const firestore = saltStore.__testOnlyGetFirestore();
             const doc = await firestore.collection(testCollectionName).doc(key).get();
-            const data = doc.data();
+            const data = doc.data()!;
 
             expect(data.expires_at).toBeDefined();
             const expireAt = data.expires_at.toDate();

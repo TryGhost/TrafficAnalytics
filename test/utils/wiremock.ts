@@ -41,6 +41,9 @@ interface WireMockRequestLog {
     wasMatched: boolean;
 }
 
+// What /__admin/requests/find returns: the request itself, not a serve event.
+type WireMockLoggedRequest = WireMockRequestLog['request'];
+
 export class WireMock {
     #baseUrl: string;
 
@@ -89,7 +92,7 @@ export class WireMock {
         url?: string;
         urlPattern?: string;
         headers?: Record<string, string>;
-    }): Promise<WireMockRequestLog[]> {
+    }): Promise<WireMockLoggedRequest[]> {
         const response = await fetch(`${this.#baseUrl}/__admin/requests/find`, {
             method: 'POST',
             headers: {
@@ -158,7 +161,7 @@ export class WireMock {
         token?: string;
         name?: string;
         bodyContains?: string;
-    }): Promise<WireMockRequestLog[]> {
+    }): Promise<WireMockLoggedRequest[]> {
         const criteria: any = {
             method: 'POST'
         };
@@ -169,9 +172,7 @@ export class WireMock {
             return requests.filter((request) => {
                 let matches = true;
 
-                // Handle both wrapped and unwrapped request formats
-                const url = request.request?.url || request.url;
-                const body = request.request?.body || request.body;
+                const {url, body} = request;
 
                 if (expectedData.token && url) {
                     const urlObj = new URL(url, 'http://localhost');
@@ -224,7 +225,7 @@ export class WireMock {
     }, options: {
         timeoutMs?: number;
         pollIntervalMs?: number;
-    } = {}): Promise<WireMockRequestLog[]> {
+    } = {}): Promise<WireMockLoggedRequest[]> {
         const {timeoutMs = 10000, pollIntervalMs = 100} = options;
         const startTime = Date.now();
 

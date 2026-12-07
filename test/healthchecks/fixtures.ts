@@ -33,7 +33,7 @@ export const test = base.extend({
 
         // Set synthetic monitoring flag before each test
         await page.addInitScript(() => {
-            window.__GHOST_SYNTHETIC_MONITORING__ = true;
+            (window as Window & {__GHOST_SYNTHETIC_MONITORING__?: boolean}).__GHOST_SYNTHETIC_MONITORING__ = true;
         });
 
         await use(page);
