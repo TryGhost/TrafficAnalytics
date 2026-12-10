@@ -84,7 +84,7 @@
     "@opentelemetry/sdk-trace-base": "2.12.0",
     "@opentelemetry/semantic-conventions": "1.45.0",
     "@tryghost/errors": "3.4.8",
-    "@tryghost/referrer-parser": "0.1.27",
+    "@tryghost/referrer-parser": "0.1.28",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "fast-json-stringify": "7.4.1",
