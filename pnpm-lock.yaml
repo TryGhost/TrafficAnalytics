@@ -197,8 +197,8 @@ importers:
         specifier: 11.4.3
         version: 11.4.3
       '@fastify/otel':
-        specifier: 1.0.2
-        version: 1.0.2(@opentelemetry/api@1.10.0)
+        specifier: 1.0.3
+        version: 1.0.3(@opentelemetry/api@1.10.0)
       '@fastify/reply-from':
         specifier: 12.9.2
         version: 12.9.2
@@ -530,8 +530,8 @@ packages:
   '@fastify/merge-json-schemas@0.2.2':
     resolution: {integrity: sha512-d/gx9sRbUCVgGRGzma46wLcwiY8noTqO2Nmjg/vbTARxHRE5bdh5PIL8s97Lt1X7ScRWRW52eVYxwIoPwIdVUA==}
 
-  '@fastify/otel@1.0.2':
-    resolution: {integrity: sha512-sMvyfFh6rPLqgzsNVyvZLHU4afp7hk59ESOMsG2P0UsKjElMURvbYkVNeCnvBqn5WF23ejBmfnkcr1Jacsj2uw==}
+  '@fastify/otel@1.0.3':
+    resolution: {integrity: sha512-D5lUor8jnJBiplw9HYB5k++KU71DDby/rPjoByxMoRtgAogd08HoHNAWMf5EcMWtvj66bZ0rtyiI5cBFv69wSw==}
     engines: {node: '>=22.15.0'}
     peerDependencies:
       '@opentelemetry/api': '>=1.10.0 <1.11.0'
@@ -2366,7 +2366,7 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  '@fastify/otel@1.0.2(@opentelemetry/api@1.10.0)':
+  '@fastify/otel@1.0.3(@opentelemetry/api@1.10.0)':
     dependencies:
       '@opentelemetry/api': 1.10.0
       '@opentelemetry/core': 3.1.2(@opentelemetry/api@1.10.0)
