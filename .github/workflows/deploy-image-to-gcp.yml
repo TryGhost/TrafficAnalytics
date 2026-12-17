@@ -57,7 +57,7 @@ jobs:
         if: steps.pull-cache.outputs.cache-hit != 'true'
         uses: ./.github/actions/docker-build
         with:
-          node-version: ${{ fromJSON(steps.extract-node-version.outputs.node-version) }}
+          node-version: ${{ steps.extract-node-version.outputs.node-version }}
 
       - name: Lint & Test
         if: steps.pull-cache.outputs.cache-hit != 'true'
