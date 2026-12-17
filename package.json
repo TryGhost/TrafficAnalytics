@@ -87,7 +87,7 @@
     "@tryghost/referrer-parser": "0.1.28",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
-    "fast-json-stringify": "7.4.1",
+    "fast-json-stringify": "8.0.0",
     "fastify": "5.12.9",
     "fastify-plugin": "6.0.1",
     "google-auth-library": "11.4.0",
