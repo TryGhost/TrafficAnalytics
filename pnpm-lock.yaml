@@ -254,8 +254,8 @@ importers:
         specifier: 3.0.1
         version: 3.0.1(ajv@8.20.0)
       fast-json-stringify:
-        specifier: 8.0.2
-        version: 8.0.2
+        specifier: 8.0.3
+        version: 8.0.3
       fastify:
         specifier: 5.12.10
         version: 5.12.10
@@ -1520,8 +1520,8 @@ packages:
   fast-json-stringify@7.4.2:
     resolution: {integrity: sha512-8ny81GoeOLzhwDjwZ2i8yvjpVvWRgKwYufeOU4oUV9vucQWIq5w3EXL/Ey13uTecitDmjowZvetJchlA0oelyw==}
 
-  fast-json-stringify@8.0.2:
-    resolution: {integrity: sha512-lT1Y19B6NqaxltfdKvkhFdjH9HripUyZIDv1izZgiH8Bm6RYfwcxR50i3xI6g6vzzcpDp03VSdz200kH7iSqgA==}
+  fast-json-stringify@8.0.3:
+    resolution: {integrity: sha512-PJBbFts+yA7yWpa3cCUhgigDADOuLVq6hgYjP6gOvjNFfuNwOjmnSh8DuRa68KNLPpFiMzAU9Ux4OxiDDAnzKw==}
 
   fast-querystring@1.1.2:
     resolution: {integrity: sha512-g6KuKWmFXc0fID8WWH0jit4g0AGBoJhCkJMb1RmbsSEUNvQ+ZC8D6CUZ+GtF8nMzSPXnhiePyyqqipzNNEnHjg==}
@@ -3292,7 +3292,7 @@ snapshots:
       json-schema-ref-resolver: 3.0.1
       rfdc: 1.4.1
 
-  fast-json-stringify@8.0.2:
+  fast-json-stringify@8.0.3:
     dependencies:
       '@fastify/merge-json-schemas': 1.0.0
       ajv: 8.20.0
