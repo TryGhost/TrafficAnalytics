@@ -159,7 +159,7 @@ services:
         condition: service_healthy
 
   firestore:
-    image: google/cloud-sdk:emulators@sha256:2d31b798e20a0bc571a32b5de62fc05304cf1abdd9fe74b3d55331aa0aa2e524
+    image: google/cloud-sdk:emulators@sha256:cc74679de85831abfeaa839d2a3f2e1e587a88b4ce7a573d17816c6cb9281ad3
     command: ["/app/firestore-wrapper.sh"]
     ports:
       - ${FIRESTORE_PORT:-8080}:8080
@@ -177,7 +177,7 @@ services:
       - dev-network
 
   pubsub:
-    image: google/cloud-sdk:emulators@sha256:2d31b798e20a0bc571a32b5de62fc05304cf1abdd9fe74b3d55331aa0aa2e524
+    image: google/cloud-sdk:emulators@sha256:cc74679de85831abfeaa839d2a3f2e1e587a88b4ce7a573d17816c6cb9281ad3
     command: ["/app/start-pubsub.sh"]
     ports:
       - ${PUBSUB_PORT:-8085}:8085
@@ -278,7 +278,7 @@ services:
 
   # Test-specific emulator services (isolated from dev)
   firestore-test:
-    image: google/cloud-sdk:emulators@sha256:2d31b798e20a0bc571a32b5de62fc05304cf1abdd9fe74b3d55331aa0aa2e524
+    image: google/cloud-sdk:emulators@sha256:cc74679de85831abfeaa839d2a3f2e1e587a88b4ce7a573d17816c6cb9281ad3
     command: ["/app/firestore-wrapper.sh"]
     volumes:
       - ./docker/firestore/firestore-wrapper.sh:/app/firestore-wrapper.sh:ro
@@ -295,7 +295,7 @@ services:
     profiles: [testing]
 
   pubsub-test:
-    image: google/cloud-sdk:emulators@sha256:2d31b798e20a0bc571a32b5de62fc05304cf1abdd9fe74b3d55331aa0aa2e524
+    image: google/cloud-sdk:emulators@sha256:cc74679de85831abfeaa839d2a3f2e1e587a88b4ce7a573d17816c6cb9281ad3
     command: ["/app/start-pubsub.sh"]
     volumes:
       - ./docker/pubsub/start-pubsub.sh:/app/start-pubsub.sh:ro
